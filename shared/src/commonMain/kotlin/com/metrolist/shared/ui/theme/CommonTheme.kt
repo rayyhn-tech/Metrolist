@@ -40,7 +40,7 @@ import com.metrolist.shared.utils.artworkColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-val DefaultThemeColor = Color(0xFF6750A4)
+val DefaultThemeColor = Color(0xFF1DB954)
 
 val LocalPlayerDarkThemeColorScheme = staticCompositionLocalOf<ColorScheme?> { null }
 
@@ -235,6 +235,26 @@ fun ColorScheme.pureBlack() =
         surfaceContainerHigh = Color.Black,
         surfaceContainerHighest = Color.Black,
         surfaceVariant = Color.Black,
+    )
+
+fun ColorScheme.spotifyDark() =
+    copy(
+        primary = DefaultThemeColor,
+        onPrimary = Color.Black,
+        primaryContainer = Color(0xFF1A6B38),
+        onPrimaryContainer = Color.White,
+        surface = Color(0xFF121212),
+        background = Color(0xFF121212),
+        surfaceDim = Color(0xFF121212),
+        surfaceBright = Color(0xFF2A2A2A),
+        surfaceContainerLowest = Color(0xFF0A0A0A),
+        surfaceContainerLow = Color(0xFF181818),
+        surfaceContainer = Color(0xFF1F1F1F),
+        surfaceContainerHigh = Color(0xFF282828),
+        surfaceContainerHighest = Color(0xFF333333),
+        surfaceVariant = Color(0xFF282828),
+        onSurface = Color.White,
+        onSurfaceVariant = Color(0xFFB3B3B3),
     )
 
 expect class ThemeColorExtractor() {

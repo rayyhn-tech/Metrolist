@@ -48,6 +48,7 @@ import com.metrolist.shared.ui.theme.animateColorScheme
 import com.metrolist.shared.ui.theme.orIfIllegible
 import com.metrolist.shared.ui.theme.pureBlack
 import com.metrolist.shared.ui.theme.shouldUseSystemDynamicColors
+import com.metrolist.shared.ui.theme.spotifyDark
 import com.metrolist.shared.ui.theme.themeColorScheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -150,12 +151,13 @@ fun MetrolistTheme(
             }
         }
 
+    val useSpotifyDark = darkTheme && !useSystemDynamicColor && !themeColorFromArtwork && themeColor == DefaultThemeColor
     val colorScheme =
-        remember(baseColorScheme, pureBlack, darkTheme) {
-            if (darkTheme && pureBlack) {
-                baseColorScheme.pureBlack()
-            } else {
-                baseColorScheme
+        remember(baseColorScheme, pureBlack, darkTheme, useSpotifyDark) {
+            when {
+                darkTheme && pureBlack -> baseColorScheme.pureBlack()
+                useSpotifyDark -> baseColorScheme.spotifyDark()
+                else -> baseColorScheme
             }
         }
 
