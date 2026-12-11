@@ -924,7 +924,7 @@ class Settings(
     var lastRemoteLibraryItemKeysJson by preference(LastRemoteLibraryItemKeysJsonKey, "[]")
     var pendingRemoteLibraryRemovalKeysJson by preference(PendingRemoteLibraryRemovalKeysJsonKey, "[]")
     var deletedPlaylistIdsJson by preference(DeletedPlaylistIdsJsonKey, "[]")
-    var libraryGridView by preference(true)
+    var libraryGridView by preference(false)
     private var libraryViewsByFilterJson by preference(LibraryViewsByFilterKey, "{}")
 
     fun libraryGridView(
